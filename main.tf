@@ -152,7 +152,8 @@ locals {
     "web" = { 
       cpu = 1, memory = "256MiB",
       network_cidr = "10.150.1.1/28", 
-      file_cloud_config = "/incus-terraform/cloud-config-web.txt"
+      file_cloud_config = "./cloud-config-web.txt"
+      ssh_key = "./id_rsa.pub"
       image_name = "debian-13-con"
       number_instance = 3
     }
@@ -183,6 +184,7 @@ module "web-service" {
   file_cloud_config = each.value.file_cloud_config
   image_name        = each.value.image_name
   number_instance   = each.value.number_instance
+  ssh_key           = each.value.ssh_key
   
 }
 

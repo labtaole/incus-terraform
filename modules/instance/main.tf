@@ -29,7 +29,7 @@ resource "incus_profile" "service" {
     "boot.autostart" = true
     "limits.cpu"     = var.limit_cpu
     "limits.memory"  = var.limit_memory
-    "cloud-init.user-data" = templatefile(var.file_cloud_config, {ssh_pubkey=file("/incus-terraform/id_rsa.pub")})
+    "cloud-init.user-data" = templatefile(var.file_cloud_config, {ssh_pubkey=file("${var.ssh_key}")})
   }
 
   device {

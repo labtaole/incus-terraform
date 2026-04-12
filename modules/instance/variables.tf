@@ -30,3 +30,7 @@ variable "image_name" {
 variable "number_instance" {
     type = number
 }
+
+variable "ssh_key" {
+  type = string
+}
