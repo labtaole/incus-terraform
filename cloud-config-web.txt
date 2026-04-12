@@ -1,0 +1,17 @@
+#cloud-config
+packages:
+  - openssh-server
+  - nginx
+timezone: Asia/Ho_Chi_Minh
+users:
+  - name: u1
+    passwd: u1
+    groups: sudo
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    shell: /bin/bash
+    ssh_authorized_keys: 
+      - ${ssh_pubkey}
+runcmd:
+  - systemctl enable nginx
+  - systemctl start nginx
+  - echo "<h1>Hello tu $(hostname)</h1>" > /var/www/html/index.nginx-debian.html

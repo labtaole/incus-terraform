@@ -1,0 +1,13 @@
+#cloud-config
+packages:
+  - git
+  - openssh-server
+timezone: Asia/Ho_Chi_Minh
+users:
+  - name: u1
+    passwd: u1
+    groups: sudo
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    shell: /bin/bash
+    ssh_authorized_keys: 
+      - ${ssh_pubkey}
