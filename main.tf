@@ -202,6 +202,6 @@ module "web-service" {
 #
 #output "cluster_ips" {
 #  value = {
-#     for k in incus_instance.web_service : k.name => k.ipv4_address
+#    for k in incus_instance.web_service : k.name => k.ipv4_address
 #  }
 #}
